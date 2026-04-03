@@ -1,0 +1,393 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --bg: #0a0e1a;
+  --surface: #111827;
+  --card: #1a2235;
+  --accent: #f7931a;
+  --accent2: #00d4ff;
+  --green: #00ff88;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --border: #1e3050;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ADS */
+.ad-banner {
+  background: #0d1526;
+  border: 1px dashed #2a3a5a;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.top-ad {
+  width: 100%;
+  height: 60px;
+}
+.side-ad {
+  width: 100%;
+  height: 90px;
+  margin-top: 16px;
+  border-radius: 8px;
+}
+
+/* HEADER */
+header {
+  background: var(--surface);
+  border-bottom: 2px solid var(--accent);
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+#coin-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#coin-icon {
+  font-size: 24px;
+}
+#coin-count {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 80px;
+}
+.coin-label {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+#stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+#cps-display {
+  font-size: 14px;
+  color: var(--green);
+  font-weight: 600;
+}
+#total-earned {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* MAIN LAYOUT */
+#main {
+  display: flex;
+  gap: 0;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px;
+  gap: 16px;
+}
+
+/* CLICKER SECTION */
+#clicker-section {
+  flex: 0 0 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#miner-tap-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+#tap-btn {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #1e3a6e, #0a1628);
+  border: 3px solid var(--accent);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.08s, box-shadow 0.08s;
+  box-shadow: 0 0 20px rgba(247, 147, 26, 0.3), inset 0 0 30px rgba(0,0,0,0.5);
+  user-select: none;
+}
+#tap-btn:active {
+  transform: scale(0.93);
+  box-shadow: 0 0 10px rgba(247, 147, 26, 0.5);
+}
+
+.rig-screen {
+  font-size: 18px;
+  line-height: 1.3;
+  text-align: center;
+}
+.rig-fans {
+  font-size: 20px;
+  letter-spacing: 4px;
+}
+#tap-hint {
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+#tap-value {
+  font-size: 13px;
+  color: var(--muted);
+}
+#tap-amount {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* PRESTIGE */
+#prestige-section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+}
+
+#prestige-btn {
+  width: 100%;
+  padding: 10px;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+#prestige-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+#prestige-btn:not(:disabled):hover {
+  transform: scale(1.03);
+}
+#prestige-btn small {
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+#prestige-count {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+#prestige-level, #prestige-mult {
+  color: #a78bfa;
+  font-weight: 700;
+}
+
+/* SHOP */
+#shop-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  max-height: calc(100vh - 160px);
+}
+
+#shop-section h2 {
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* MINER CARDS */
+.miner-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.miner-card:hover:not(.locked) {
+  border-color: var(--accent);
+  background: #1f2d45;
+}
+.miner-card.locked {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.miner-card.affordable {
+  border-color: var(--accent);
+  box-shadow: 0 0 8px rgba(247,147,26,0.2);
+}
+
+.miner-icon {
+  font-size: 28px;
+  width: 40px;
+  text-align: center;
+}
+.miner-info {
+  flex: 1;
+}
+.miner-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+.miner-stats {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.miner-cps {
+  color: var(--green);
+}
+.miner-right {
+  text-align: right;
+}
+.miner-cost {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.miner-owned {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--accent2);
+  display: block;
+}
+
+/* UPGRADE CARDS */
+.upgrade-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.upgrade-card:hover:not(.locked):not(.bought) {
+  border-color: var(--accent2);
+}
+.upgrade-card.locked {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.upgrade-card.bought {
+  opacity: 0.5;
+  cursor: default;
+  border-color: var(--green);
+}
+.upgrade-card.affordable {
+  border-color: var(--accent2);
+  box-shadow: 0 0 8px rgba(0,212,255,0.2);
+}
+
+.upgrade-icon {
+  font-size: 22px;
+}
+.upgrade-info {
+  flex: 1;
+}
+.upgrade-name {
+  font-size: 13px;
+  font-weight: 600;
+}
+.upgrade-desc {
+  font-size: 11px;
+  color: var(--muted);
+}
+.upgrade-cost {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent2);
+}
+.upgrade-cost.bought-label {
+  color: var(--green);
+  font-size: 11px;
+}
+
+/* FLOAT COINS */
+#float-layer {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 999;
+}
+.float-coin {
+  position: absolute;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+  animation: floatUp 1s ease-out forwards;
+  pointer-events: none;
+  text-shadow: 0 0 6px rgba(247,147,26,0.8);
+}
+@keyframes floatUp {
+  0%   { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-80px) scale(0.6); }
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+/* MOBILE */
+@media (max-width: 600px) {
+  #main {
+    flex-direction: column;
+    padding: 10px;
+  }
+  #clicker-section {
+    flex: none;
+    align-items: center;
+  }
+  #shop-section {
+    max-height: none;
+  }
+  #tap-btn {
+    width: 150px;
+    height: 150px;
+  }
+}

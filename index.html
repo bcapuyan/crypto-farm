@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Crypto Farm - Idle Clicker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TOP AD BANNER (Replace with real AdSense) -->
+  <div class="ad-banner top-ad">
+    <!-- AdSense code here -->
+    <span>Advertisement</span>
+  </div>
+
+  <div id="app">
+
+    <!-- HEADER -->
+    <header>
+      <div id="coin-display">
+        <span id="coin-icon">₿</span>
+        <span id="coin-count">0</span>
+        <span class="coin-label">COINS</span>
+      </div>
+      <div id="stats">
+        <span id="cps-display">0 coins/sec</span>
+        <span id="total-earned">Total: 0</span>
+      </div>
+    </header>
+
+    <div id="main">
+
+      <!-- LEFT: CLICKER -->
+      <div id="clicker-section">
+        <div id="miner-tap-area">
+          <div id="tap-btn" onclick="tap()">
+            <div id="rig-visual">
+              <div class="rig-screen">⬛⬛⬛<br>⬛🟨⬛<br>⬛⬛⬛</div>
+              <div class="rig-fans">🌀 🌀</div>
+            </div>
+            <div id="tap-hint">TAP TO MINE</div>
+          </div>
+          <div id="tap-value">+<span id="tap-amount">1</span> per tap</div>
+        </div>
+
+        <div id="prestige-section">
+          <button id="prestige-btn" onclick="prestige()" disabled>
+            ⚡ PRESTIGE
+            <small id="prestige-req">Need 1M coins total</small>
+          </button>
+          <div id="prestige-count">Prestige: <span id="prestige-level">0</span>x (×<span id="prestige-mult">1</span> boost)</div>
+        </div>
+
+        <!-- BOTTOM AD -->
+        <div class="ad-banner side-ad">
+          <!-- AdSense code here -->
+          <span>Advertisement</span>
+        </div>
+      </div>
+
+      <!-- RIGHT: SHOP -->
+      <div id="shop-section">
+        <h2>⛏ MINERS</h2>
+        <div id="miner-list"></div>
+
+        <h2>🔧 UPGRADES</h2>
+        <div id="upgrade-list"></div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FLOAT COIN ANIMATION LAYER -->
+  <div id="float-layer"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>
